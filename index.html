@@ -9,7 +9,6 @@
     --brown: #5D4037;
     --brown-dark: #3E2723;
     --gold: #D4AF37;
-    --gold-light: #F4E5C2;
     --cream: #FDFCF8;
     --text: #2E1B15;
     --muted: #6D4C41;
@@ -188,15 +187,6 @@
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(212,175,55,0.4);
   }
-  .btn-outline {
-    background: transparent;
-    border: 2px solid var(--brown);
-    color: var(--brown);
-  }
-  .btn-outline:hover {
-    background: var(--brown);
-    color: var(--cream);
-  }
 
   .skills-list {
     display: flex;
@@ -240,7 +230,6 @@
     text-align: center;
     padding: 2.5rem;
     margin-top: 2rem;
-    position: relative;
   }
   footer p { margin: 0.3rem 0; }
   footer .gold { color: var(--gold); font-weight: bold; }
@@ -288,7 +277,7 @@
   <p class="subtitle">Instructor: Dr Mohamad Norizal Abdullah</p>
   <p class="subtitle" style="max-width:700px;margin:1rem auto;">
     I am a student passionate about mobile development. This portfolio showcases my journey
-    from basic Compose UI to a full-stack Android app with Room, Retrofit, Firebase, and CameraX.
+    from basic Compose UI to a full-stack Android app with Room, Retrofit, Firebase, and GPS.
   </p>
   <span class="sdg">SDG 8: Decent Work and Economic Growth</span>
 </header>
@@ -356,12 +345,12 @@
   </div>
 
   <div class="card fade-in">
-    <h3>Project 2 — Velvet Screen (Lab 5 + API + Sensors + Cloud)</h3>
-    <p><strong>Problem Statement:</strong> The movie booking industry still relies on manual counters. Velvet Screen digitalizes the process with live TMDB movie data, QR snack ordering, local Room persistence, and Firebase Firestore cloud sync — supporting decent work and economic growth (SDG 8).</p>
+    <h3>Project 2 — Velvet Screen (Lab 5 + API + GPS Sensor + Cloud)</h3>
+    <p><strong>Problem Statement:</strong> The movie booking industry still relies on manual counters. Velvet Screen digitalizes the process with live TMDB movie data, GPS location sensor for nearby cinemas, local Room persistence, and Firebase Firestore cloud sync — supporting decent work and economic growth (SDG 8).</p>
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/VIDEO_ID_PROJECT2" allowfullscreen title="Project 2 VSR"></iframe>
     </div>
-    <p><strong>Lessons learned:</strong> Project 2 taught me how to integrate real-world data (TMDB API), hardware sensors (CameraX + ML Kit), local persistence (Room), and cloud (Firebase Firestore) into one cohesive app. Debugging Gradle and Compose plugin issues taught me patience.</p>
+    <p><strong>Lessons learned:</strong> Project 2 taught me how to integrate real-world data (TMDB API), hardware sensor (GPS with FusedLocationProviderClient), local persistence (Room), and cloud (Firebase Firestore) into one cohesive app. Debugging Gradle and Compose plugin issues taught me patience.</p>
     <a href="https://github.com/a209971/A209971_NurulKhadijah_DrNorizal_Project2" class="btn" target="_blank">View on GitHub</a>
   </div>
 </section>
@@ -369,7 +358,7 @@
 <section id="reflection">
   <h2>Reflection &amp; Learning Journey</h2>
   <div class="card fade-in">
-    <p>From Lab 1 to Project 2, I learned how to build a complete Android app — from basic UI components to persistent data with Room, live data with Retrofit, hardware sensor with CameraX, and cloud sync with Firebase. The biggest challenge was debugging Gradle and Compose plugin issues, but it taught me patience and problem-solving. This journey showed me how mobile apps can solve real SDG problems.</p>
+    <p>From Lab 1 to Project 2, I learned how to build a complete Android app — from basic UI components to persistent data with Room, live data with Retrofit, GPS sensor with FusedLocationProviderClient, and cloud sync with Firebase. The biggest challenge was debugging Gradle and Compose plugin issues, but it taught me patience and problem-solving. This journey showed me how mobile apps can solve real SDG problems.</p>
   </div>
 </section>
 
@@ -382,8 +371,7 @@
       <span class="skill-tag">Room</span>
       <span class="skill-tag">Retrofit</span>
       <span class="skill-tag">Firebase Firestore</span>
-      <span class="skill-tag">CameraX</span>
-      <span class="skill-tag">ML Kit</span>
+      <span class="skill-tag">GPS / Location Services</span>
       <span class="skill-tag">Navigation Compose</span>
       <span class="skill-tag">ViewModel</span>
       <span class="skill-tag">StateFlow</span>
@@ -397,8 +385,7 @@
     <ul class="resources">
       <li>TMDB API — movie data</li>
       <li>Firebase Firestore — cloud database</li>
-      <li>CameraX — camera sensor</li>
-      <li>ML Kit Barcode Scanning — QR scanner</li>
+      <li>Google Play Services Location — GPS sensor</li>
       <li>Retrofit + Gson — REST API client</li>
       <li>Room — local database</li>
       <li>Jetpack Compose — UI toolkit</li>
