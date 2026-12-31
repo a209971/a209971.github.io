@@ -169,6 +169,26 @@
     border: none;
   }
 
+  .screenshot {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1rem auto 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border: 1px solid #eee;
+  }
+
+  .caption {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: -0.8rem;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
   .btn {
     display: inline-block;
     background: var(--brown);
@@ -287,12 +307,13 @@
 
   <div class="card fade-in">
     <h3>Lab 1 — UI Components</h3>
-    <p>Building basic Jetpack Compose UI using Text, Image, Column, Row, and Card components.</p>
+    <p>Building a simple, organised screen layout with basic Jetpack Compose components.</p>
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/z5YLI3IBthE" allowfullscreen title="Lab 1 UI"></iframe>
     </div>
-    <img src="lab1-home.png" alt="Lab 1 HomeScreen showing Text, Image, and Card components" style="width:100%;border-radius:12px;margin-bottom:1rem;box-shadow:0 4px 20px rgba(0,0,0,0.15);">
-    <p><strong>Reflection:</strong> In Lab 1, I built the HomeScreen using Column, Row, Text, Image, and Card composables. The main challenge was understanding how Compose layout modifiers like weight and padding work together to produce a responsive UI. I also learned to separate reusable UI components into separate Kotlin files, which made the layout easier to maintain.</p>
+    <img src="lab1-home.png" alt="Lab 1 HomeScreen showing Text, Image, and Card components" class="screenshot">
+    <p class="caption">Home screen layout with Text, Image, Column, Row, and Card components</p>
+    <p><strong>Reflection:</strong> In Lab 1, I built the HomeScreen layout using Column, Row, Text, Image, and Card composables. The main challenge was understanding how Compose layout modifiers like weight, padding, and fillMaxWidth work together to produce a responsive UI. I also learned to separate reusable UI components (TopBar, SearchBar, HeroBanner, MovieList) into separate Kotlin files, which made the layout easier to maintain and reuse.</p>
   </div>
 
   <div class="card fade-in">
@@ -301,7 +322,7 @@
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/iato9cFusAA" allowfullscreen title="Lab 2 Interaction"></iframe>
     </div>
-    <p><strong>Reflection:</strong> Lab 2 showed me how state drives UI updates in Compose. I learned to use StateFlow and ViewModel to share state across screens. The search bar in HomeScreen uses a local state variable, while booking data is stored in a shared ViewModel so it survives configuration changes.</p>
+    <p><strong>Reflection:</strong> Lab 2 showed me how state drives UI updates in Compose. I used remember and mutableStateOf for the search bar in HomeScreen, and StateFlow with ViewModel to share booking state across screens. The most interesting part was learning how recomposition only updates the parts of the UI that depend on the changed state, which makes Compose efficient.</p>
   </div>
 
   <div class="card fade-in">
@@ -310,7 +331,7 @@
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/EpcC3xq5mJ8" allowfullscreen title="Lab 3 Material Design"></iframe>
     </div>
-    <p><strong>Reflection:</strong> Lab 3 helped me understand Material3 theming. I created a custom VelvetScreenTheme with rich brown and gold colours for my app, and learned how to switch between light and dark mode using a dropdown menu in the TopBar.</p>
+    <p><strong>Reflection:</strong> Lab 3 helped me understand Material3 theming. I created a custom VelvetScreenTheme with rich brown and gold colours inspired by SDG 8, and learned how to switch between light and dark mode using a dropdown menu in the TopBar. I also learned how to define a dark colour scheme that keeps the brand colours consistent instead of falling back to the default purple.</p>
   </div>
 
   <div class="card fade-in">
@@ -319,7 +340,7 @@
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/0eKkYzh--3g" allowfullscreen title="Lab 4 Navigation"></iframe>
     </div>
-    <p><strong>Reflection:</strong> Lab 4 taught me how to build a multi-screen flow. I used NavHost, NavController, and composable routes to navigate between screens. I also learned how to pass movie titles through route arguments and use popBackStack to return to the previous screen.</p>
+    <p><strong>Reflection:</strong> Lab 4 taught me how to build a multi-screen flow. I used NavHost, NavController, and composable routes to navigate between Home, Details, Booking, Summary, and About screens. I also learned how to pass movie titles through route arguments (details/{movieTitle}) and use popBackStack to return to the previous screen.</p>
   </div>
 
   <div class="card fade-in">
@@ -328,7 +349,7 @@
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/a13G_avaPB8" allowfullscreen title="Lab 5 Room"></iframe>
     </div>
-    <p><strong>Reflection:</strong> Lab 5 introduced me to Room Database. I learned how to define a BookingEntity, create a BookingDao with @Insert and @Query, and build the AppDatabase singleton. Room allows booking data to persist locally so it survives app restarts.</p>
+    <p><strong>Reflection:</strong> Lab 5 introduced me to Room Database. I learned how to define a BookingEntity with @Entity, create a BookingDao with @Insert and @Query, and build the AppDatabase singleton. Room allows booking data to persist locally in SQLite so it survives app restarts — this was the foundation for Project 2's local persistence pillar.</p>
   </div>
 </section>
 
@@ -341,7 +362,7 @@
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/kHrVfkQVCEE" allowfullscreen title="Project 1 VSR"></iframe>
     </div>
-    <p><strong>Lessons learned:</strong> I learned how to combine UI, state, theme, and navigation into a complete app. The biggest challenge was managing shared ViewModel state across screens.</p>
+    <p><strong>Lessons learned:</strong> I learned how to combine UI, state, theme, and navigation into a complete app. The biggest challenge was managing shared ViewModel state across screens and understanding how ViewModel survives configuration changes.</p>
     <a href="https://github.com/a209971" class="btn" target="_blank">View on GitHub</a>
   </div>
 
@@ -351,7 +372,7 @@
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/xdxwU-fRldY" allowfullscreen title="Project 2 VSR"></iframe>
     </div>
-    <p><strong>Lessons learned:</strong> Project 2 taught me how to integrate real-world data (TMDB API), hardware sensor (GPS with FusedLocationProviderClient), local persistence (Room), and cloud (Firebase Firestore) into one cohesive app. Debugging Gradle and Compose plugin issues taught me patience.</p>
+    <p><strong>Lessons learned:</strong> Project 2 taught me how to integrate real-world data (TMDB API with Retrofit), hardware sensor (GPS with FusedLocationProviderClient), local persistence (Room), and cloud (Firebase Firestore) into one cohesive app. Debugging Gradle and Compose plugin issues taught me patience and problem-solving.</p>
     <a href="https://github.com/a209971/A209971_NurulKhadijah_DrNorizal_Project2" class="btn" target="_blank">View on GitHub</a>
   </div>
 </section>
